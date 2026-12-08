@@ -1,0 +1,11 @@
+{
+  "name": "MONSTER LIFE V2 — Total Performance",
+  "short_name": "MONSTER LIFE",
+  "description": "Seu sistema pessoal de performance e evolução.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b0a",
+  "theme_color": "#0b0d0c",
+  "icons": []
+}

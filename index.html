@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d0c">
+<meta name="description" content="MONSTER LIFE V2 — Total Performance System">
+<link rel="manifest" href="manifest.webmanifest">
+<title>MONSTER LIFE V2</title>
+<style>
+:root{--bg:#090b0a;--panel:#121614;--panel2:#171d19;--line:#26312a;--muted:#8c9990;--text:#f1f5f1;--green:#a4e36b;--green2:#5f9f43;--amber:#e3bd72;--red:#e17c72;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1c2a1d 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 17px 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 18px}
+.brand{font-size:13px;letter-spacing:.22em;font-weight:800}.brand span{color:var(--green)}.eyebrow{color:var(--muted);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.date{color:var(--muted);font-size:12px;text-align:right}
+h1{font-size:30px;line-height:1.08;letter-spacing:-.04em;margin:8px 0 5px}h2{font-size:18px;margin:0 0 14px;letter-spacing:-.02em}h3{font-size:14px;margin:0 0 8px}
+p{margin:6px 0;color:#c2ccc4}.muted{color:var(--muted)}.small{font-size:12px}
+.hero{background:linear-gradient(135deg,#1b291c,#111713 72%);border:1px solid #33432f;border-radius:26px;padding:22px;position:relative;overflow:hidden}
+.hero:after{content:"M";position:absolute;right:14px;bottom:-50px;font-size:190px;font-weight:900;color:#ffffff08;line-height:1}
+.hero .tag{display:inline-flex;border:1px solid #506a43;color:var(--green);border-radius:99px;padding:5px 9px;font-size:10px;letter-spacing:.12em;font-weight:700}
+.hero h1{max-width:330px;margin-top:15px}.hero p{max-width:380px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}
+.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
+.stat{font-size:25px;font-weight:750;letter-spacing:-.04em;margin:4px 0}.stat small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}
+.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.progress{height:7px;background:#29322c;border-radius:99px;overflow:hidden;margin:10px 0 5px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#6d9f4b,var(--green));border-radius:99px}
+.pill{font-size:10px;padding:5px 8px;border-radius:99px;background:#263525;color:var(--green);font-weight:700}
+.task{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #26302a}.task:last-child{border:0}.task input{accent-color:var(--green);width:18px;height:18px}.task.done label{text-decoration:line-through;color:var(--muted)}
+button.primary{background:var(--green);color:#10160d;border:0;padding:11px 15px;border-radius:12px;font-weight:800}
+button.ghost{background:#202923;color:var(--text);border:1px solid #344138;padding:9px 12px;border-radius:11px}
+button.danger{color:var(--red);background:transparent;border:0}
+input,select{width:100%;background:#0d110f;color:var(--text);border:1px solid #334037;border-radius:11px;padding:11px;margin:5px 0 11px;outline:none}
+label.field{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.nav{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0d110ff2;backdrop-filter:blur(18px);border-top:1px solid #28322b;padding:8px 7px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.nav-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+.nav button{border:0;background:transparent;color:#829087;font-size:10px;padding:7px 2px;border-radius:12px}.nav button b{display:block;font-size:18px;margin-bottom:2px;font-weight:500}.nav button.active{background:#1b281c;color:var(--green)}
+.view{display:none}.view.active{display:block}
+.quote{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.kpi{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #26302a}.kpi:last-child{border:0}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#e0f4d0;color:#172114;padding:10px 15px;border-radius:99px;font-size:12px;font-weight:700;display:none;z-index:10}
+footer{color:#657168;text-align:center;font-size:10px;padding:25px 0 5px}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.hero{padding:28px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">MONSTER <span>LIFE</span></div><div class="eyebrow">Total Performance System · V2</div></div><div class="date" id="today"></div></header>
+
+<main>
+<section id="dashboard" class="view active">
+ <div class="hero"><span class="tag">CICLO 01 · 90 DIAS</span><h1>Construa a versão que você respeita.</h1><p>Alta performance. Cobrança firme. Evolução sustentável.</p><div class="row" style="margin-top:18px"><div><div class="eyebrow">MISSÃO ATUAL</div><strong>Transformação completa</strong></div><div class="pill">EM EXECUÇÃO</div></div></div>
+ <div class="grid">
+  <div class="card"><div class="eyebrow">MONSTER BODY</div><div class="stat" id="weightStat">56 <small>kg*</small></div><div class="muted small">Peso-base informado</div></div>
+  <div class="card"><div class="eyebrow">MONSTER FINANCE</div><div class="stat" id="savingStat">R$ 0</div><div class="muted small">Reserva registrada</div></div>
+  <div class="card"><div class="eyebrow">MONSTER MIND</div><div class="stat">40 <small>min/dia</small></div><div class="muted small">Leitura planejada</div></div>
+  <div class="card"><div class="eyebrow">DAILY SCORE</div><div class="stat" id="scoreStat">0<small>/100</small></div><div class="muted small">Checklist de hoje</div></div>
+ </div>
+ <div class="section card"><div class="section-head"><div><div class="eyebrow">MONSTER MIND</div><h2 style="margin:4px 0 0">Reflexão do dia</h2></div><span class="pill">01 / 90</span></div><div class="quote" id="quote">A consistência transforma intenção em identidade.</div><p id="reflection">Não é necessário vencer todos os dias. É necessário voltar ao plano e cumprir o próximo compromisso.</p><div class="row" style="margin-top:12px"><span class="small muted">FAÇA: execute uma prioridade antes de dispersar.</span><span class="small muted">EVITE: esperar motivação.</span></div></div>
+ <div class="section"><div class="section-head"><h2>Checklist de hoje</h2><span class="muted small" id="taskCount">0/6</span></div><div class="card" id="dashTasks"></div></div>
+ <div class="section card"><div class="section-head"><h2>Missão dos 90 dias</h2><span class="pill">07 DEZ — 07 MAR</span></div><div class="kpi"><span>Corpo · treino e nutrição</span><b>48–60 treinos</b></div><div class="kpi"><span>Finanças · reserva</span><b>Meta inicial R$ 1.000</b></div><div class="kpi"><span>Mente · leitura</span><b>2 livros</b></div><div class="kpi"><span>Disciplina · execução</span><b>12 revisões semanais</b></div></div>
+</section>
+
+<section id="body" class="view">
+ <div class="eyebrow">01 · MONSTER BODY</div><h1>Corpo em construção.</h1><p>Registre seu progresso. Compare tendências, não dias isolados.</p>
+ <div class="grid"><div class="card"><div class="eyebrow">PESO-BASE</div><div class="stat">56 <small>kg*</small></div><p class="small">Informado no baseline; confirme se permanece correto.</p></div><div class="card"><div class="eyebrow">SESSÕES</div><div class="stat" id="workoutCount">0</div><p class="small">Treinos registrados</p></div></div>
+ <div class="card"><h2>Registrar peso</h2><label class="field">Peso em kg</label><input id="weightInput" type="number" step=".1" placeholder="Ex.: 56.5"><button class="primary" onclick="addWeight()">Salvar pesagem</button><div id="weightHistory" class="section"></div></div>
+ <div class="card section"><h2>Registrar treino</h2><label class="field">Treino / grupo muscular</label><input id="workoutInput" placeholder="Ex.: Upper — costas e ombros"><button class="primary" onclick="addWorkout()">Registrar treino concluído</button><div id="workoutHistory" class="section"></div></div>
+ <p class="small muted">*O peso de 56 kg foi informado nesta conversa, mas há um registro anterior de aproximadamente 73 kg. Confirme antes de definir meta de ganho de peso.</p>
+</section>
+
+<section id="finance" class="view">
+ <div class="eyebrow">02 · MONSTER FINANCE</div><h1>Controle gera liberdade.</h1><p>Registre entradas, saídas e acompanhe sua reserva.</p>
+ <div class="grid"><div class="card"><div class="eyebrow">SALDO REGISTRADO</div><div class="stat" id="balance">R$ 0</div></div><div class="card"><div class="eyebrow">RESERVA ATUAL</div><div class="stat" id="reserve">R$ 0</div></div></div>
+ <div class="card"><h2>Novo lançamento</h2><label class="field">Descrição</label><input id="finDesc" placeholder="Ex.: comissão, aluguel, mercado"><label class="field">Valor (R$)</label><input id="finValue" type="number" step=".01" placeholder="0,00"><label class="field">Tipo</label><select id="finType"><option value="in">Entrada</option><option value="out">Saída</option><option value="save">Transferência para reserva</option></select><button class="primary" onclick="addFinance()">Adicionar lançamento</button></div>
+ <div class="card section"><div class="row"><h2>Movimentações</h2><button class="ghost" onclick="clearFinance()">Limpar</button></div><div id="financeHistory" class="empty">Nenhum lançamento ainda.</div></div>
+ <p class="small muted">Meta indicativa do ciclo: construir reserva de até R$ 1.000, sem comprometer aluguel, alimentação e contas essenciais.</p>
+</section>
+
+<section id="mind" class="view">
+ <div class="eyebrow">03 · MONSTER MIND</div><h1>Alimente sua mente.</h1><p>40 minutos por dia: 30 de leitura + 10 de anotações.</p>
+ <div class="card"><h2>Livro em andamento</h2><label class="field">Título</label><input id="bookTitle" placeholder="Ex.: A Psicologia Financeira"><label class="field">Página atual</label><input id="bookPage" type="number" placeholder="0"><label class="field">Total de páginas (opcional)</label><input id="bookTotal" type="number" placeholder="0"><button class="primary" onclick="saveBook()">Salvar progresso</button><div id="bookProgress" class="section muted small">Nenhum livro cadastrado.</div></div>
+ <div class="card section"><h2>Registrar sessão de leitura</h2><label class="field">Minutos lidos</label><input id="readMinutes" type="number" value="40"><label class="field">Uma ideia que quero guardar</label><input id="readNote" placeholder="O que aprendi?"><button class="primary" onclick="addReading()">Registrar leitura</button><div id="readingHistory" class="section"></div></div>
+</section>
+
+<section id="discipline" class="view">
+ <div class="eyebrow">04 · MONSTER DISCIPLINE</div><h1>Execute o combinado.</h1><p>Um dia de cada vez. O checklist reinicia diariamente.</p>
+ <div class="card"><div class="row"><h2>Hábitos diários</h2><span class="pill" id="disciplinePct">0%</span></div><div id="allTasks"></div><div class="progress"><i id="taskBar" style="width:0%"></i></div><p class="small muted">Marque apenas o que realmente foi concluído.</p></div>
+ <div class="card section"><h2>Revisão semanal</h2><label class="field">Principal conquista da semana</label><input id="win" placeholder="O que avançou?"><label class="field">O que precisa melhorar?</label><input id="improve" placeholder="Qual ajuste fará?"><button class="primary" onclick="saveReview()">Salvar revisão</button><div id="reviewHistory" class="section"></div></div>
+</section>
+
+<section id="evolution" class="view">
+ <div class="eyebrow">05 · MONSTER EVOLUTION</div><h1>Resultados, não suposições.</h1><p>Revise os indicadores e ajuste o plano com inteligência.</p>
+ <div class="card"><h2>Metas do primeiro ciclo</h2><div class="kpi"><span>Treinos</span><b>48–60</b></div><div class="kpi"><span>Leitura</span><b>60 sessões / 2 livros</b></div><div class="kpi"><span>Reserva</span><b>Meta indicativa R$ 1.000</b></div><div class="kpi"><span>Revisões semanais</span><b>12</b></div></div>
+ <div class="card section"><h2>Princípios operacionais</h2><p>• Firmeza sem perfeccionismo.</p><p>• Recuperação faz parte da performance.</p><p>• Despesas essenciais vêm antes da poupança.</p><p>• Peso e medidas serão avaliados por tendência.</p><p>• Metas serão recalibradas com dados reais.</p></div>
+ <div class="card section"><h2>Dados e privacidade</h2><p class="small">Esta versão guarda os registros localmente neste navegador, neste aparelho. Não há conta, sincronização em nuvem ou backup automático.</p><button class="ghost" onclick="exportData()">Exportar meus dados (JSON)</button> <button class="danger" onclick="resetApp()">Apagar todos os dados</button></div>
+</section>
+</main>
+<footer>MONSTER LIFE V2 · TOTAL PERFORMANCE SYSTEM<br>Construído para consistência, não perfeição.</footer>
+</div>
+<nav class="nav"><div class="nav-inner">
+<button class="active" data-view="dashboard"><b>⌂</b>Início</button><button data-view="body"><b>◆</b>Corpo</button><button data-view="finance"><b>＄</b>Finanças</button><button data-view="mind"><b>▤</b>Mente</button><button data-view="discipline"><b>✓</b>Rotina</button>
+</div></nav>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const defaults={tasks:["Água e rotina matinal","Alimentação planejada","Treino ou recuperação programada","Leitura por 40 minutos","Registrar despesas","Reflexão e planejamento"],finance:[],weights:[],workouts:[],readings:[],book:{},reviews:[],checks:{},baseline:{weight:56,reserve:500,reading:40}};
+let data={...defaults,...JSON.parse(localStorage.getItem("monsterV2")||"{}")};
+function save(){localStorage.setItem("monsterV2",JSON.stringify(data));render()}
+function money(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",1800)}
+$("today").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"});
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));});
+function checked(){return data.checks[todayKey()]||[]}
+function toggleTask(i){let a=checked();a=a.includes(i)?a.filter(x=>x!==i):[...a,i];data.checks[todayKey()]=a;save()}
+function tasksHtml(){return data.tasks.map((t,i)=>`<div class="task ${checked().includes(i)?"done":""}"><input type="checkbox" ${checked().includes(i)?"checked":""} onchange="toggleTask(${i})"><label>${t}</label></div>`).join("")}
+function addWeight(){let v=Number($("weightInput").value);if(!v||v<20||v>300)return toast("Informe um peso válido.");data.weights.unshift({date:todayKey(),value:v});$("weightInput").value="";save();toast("Pesagem registrada.")}
+function addWorkout(){let v=$("workoutInput").value.trim();if(!v)return toast("Informe o treino.");data.workouts.unshift({date:todayKey(),name:v});$("workoutInput").value="";save();toast("Treino registrado.")}
+function addFinance(){let desc=$("finDesc").value.trim(),value=Number($("finValue").value),type=$("finType").value;if(!desc||!value||value<=0)return toast("Preencha descrição e valor.");data.finance.unshift({date:todayKey(),desc,value,type});$("finDesc").value="";$("finValue").value="";save();toast("Lançamento adicionado.")}
+function clearFinance(){if(confirm("Apagar todos os lançamentos financeiros?")){data.finance=[];save()}}
+function addReading(){let minutes=Number($("readMinutes").value),note=$("readNote").value.trim();if(!minutes||minutes<=0)return toast("Informe os minutos.");data.readings.unshift({date:todayKey(),minutes,note});$("readNote").value="";save();toast("Leitura registrada.")}
+function saveBook(){data.book={title:$("bookTitle").value.trim(),page:Number($("bookPage").value)||0,total:Number($("bookTotal").value)||0};save();toast("Livro atualizado.")}
+function saveReview(){data.reviews.unshift({date:todayKey(),win:$("win").value,improve:$("improve").value});$("win").value="";$("improve").value="";save();toast("Revisão salva.")}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="monster-life-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function resetApp(){if(confirm("Isso apagará os dados salvos neste aparelho. Continuar?")){localStorage.removeItem("monsterV2");location.reload()}}
+function render(){
+ const n=checked().length,p=Math.round(n/data.tasks.length*100);$("dashTasks").innerHTML=tasksHtml();$("allTasks").innerHTML=tasksHtml();$("taskCount").textContent=n+"/"+data.tasks.length;$("scoreStat").innerHTML=Math.round(p)+`<small>/100</small>`;$("disciplinePct").textContent=p+"%";$("taskBar").style.width=p+"%";
+ const bal=data.finance.reduce((s,x)=>s+(x.type==="in"?x.value:x.type==="out"?-x.value:0),0),res=data.finance.filter(x=>x.type==="save").reduce((s,x)=>s+x.value,0);$("balance").textContent=money(bal);$("reserve").textContent=money(res);$("savingStat").textContent=money(res);
+ $("workoutCount").textContent=data.workouts.length;$("workoutHistory").innerHTML=data.workouts.slice(0,8).map(x=>`<div class="kpi"><span>${x.name}</span><small>${x.date}</small></div>`).join("")||'<p class="muted small">Nenhum treino registrado.</p>';
+ $("weightHistory").innerHTML=data.weights.slice(0,8).map(x=>`<div class="kpi"><span>${x.value} kg</span><small>${x.date}</small></div>`).join("")||'<p class="muted small">Nenhuma pesagem registrada.</p>';
+ $("financeHistory").innerHTML=data.finance.slice(0,15).map(x=>`<div class="kpi"><span>${x.desc}<small class="muted"> · ${x.date}</small></span><b>${x.type==="out"?"−":x.type==="save"?"↗":"+"}${money(x.value)}</b></div>`).join("")||"Nenhum lançamento ainda.";
+ $("bookTitle").value=data.book.title||"";$("bookPage").value=data.book.page||"";$("bookTotal").value=data.book.total||"";let bp=data.book.total?Math.min(100,Math.round(data.book.page/data.book.total*100)):null;$("bookProgress").innerHTML=data.book.title?`${data.book.title} · página ${data.book.page}${data.book.total?" de "+data.book.total+" ("+bp+"%)":""}`:"Nenhum livro cadastrado.";
+ $("readingHistory").innerHTML=data.readings.slice(0,8).map(x=>`<div class="kpi"><span>${x.minutes} min${x.note?" · "+x.note:""}</span><small>${x.date}</small></div>`).join("")||'<p class="muted small">Nenhuma sessão registrada.</p>';
+ $("reviewHistory").innerHTML=data.reviews.slice(0,5).map(x=>`<div class="kpi"><span>${x.date}<br><small class="muted">${x.win||""} ${x.improve?"· Ajuste: "+x.improve:""}</small></span></div>`).join("")||'<p class="muted small">Nenhuma revisão registrada.</p>';
+}
+render();
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
